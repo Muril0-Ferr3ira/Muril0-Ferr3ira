@@ -1,0 +1,64 @@
+<svg width="900" height="230" viewBox="0 0 900 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="statsBg" x1="0" y1="0" x2="900" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080d14"/>
+      <stop offset="100%" stop-color="#0b151e"/>
+    </linearGradient>
+    <linearGradient id="statsAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .heading { font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f8fafc; }
+    .label { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; fill: #94a3b8; }
+    .value { font-family: 'Cascadia Code', Consolas, monospace; font-size: 14px; font-weight: 700; fill: #06b6d4; }
+    .lang { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
+    .pct { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #10b981; }
+    .muted { font-family: 'Cascadia Code', Consolas, monospace; font-size: 11px; fill: #64748b; }
+  </style>
+
+  <rect x="0.75" y="0.75" width="898.5" height="228.5" rx="12" fill="url(#statsBg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
+  <text x="42" y="38" class="heading">GITHUB TELEMETRY · @Muril0-Ferr3ira</text>
+
+  <rect x="478" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
+  <text x="492" y="38" class="heading">TOP LINGUAGENS</text>
+
+  <line x1="445" y1="28" x2="445" y2="200" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="32" y="82" class="label">Repositórios Públicos</text>
+  <text x="415" y="82" text-anchor="end" class="value">1</text>
+
+  <text x="32" y="114" class="label">Stars Recebidas</text>
+  <text x="415" y="114" text-anchor="end" class="value">0</text>
+
+  <text x="32" y="146" class="label">Seguidores</text>
+  <text x="415" y="146" text-anchor="end" class="value">1</text>
+
+  <text x="32" y="178" class="label">Linguagem Principal</text>
+  <text x="415" y="178" text-anchor="end" class="pct">PHP</text>
+
+  <text x="480" y="74" class="lang">PHP</text>
+  <text x="840" y="74" text-anchor="end" class="pct">36.8%</text>
+  <rect x="480" y="80" width="360" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="480" y="80" width="132" height="7" rx="3.5" fill="#06b6d4"/>
+  <text x="480" y="102" class="lang">JavaScript</text>
+  <text x="840" y="102" text-anchor="end" class="pct">29.8%</text>
+  <rect x="480" y="108" width="360" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="480" y="108" width="107" height="7" rx="3.5" fill="#10b981"/>
+  <text x="480" y="130" class="lang">Blade</text>
+  <text x="840" y="130" text-anchor="end" class="pct">16.8%</text>
+  <rect x="480" y="136" width="360" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="480" y="136" width="60" height="7" rx="3.5" fill="#38bdf8"/>
+  <text x="480" y="158" class="lang">CSS</text>
+  <text x="840" y="158" text-anchor="end" class="pct">12.0%</text>
+  <rect x="480" y="164" width="360" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="480" y="164" width="43" height="7" rx="3.5" fill="#34d399"/>
+  <text x="480" y="186" class="lang">PLpgSQL</text>
+  <text x="840" y="186" text-anchor="end" class="pct">3.8%</text>
+  <rect x="480" y="192" width="360" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="480" y="192" width="14" height="7" rx="3.5" fill="#94a3b8"/>
+
+  <text x="32" y="212" class="muted">Atualizado via GitHub Actions</text>
+</svg>
