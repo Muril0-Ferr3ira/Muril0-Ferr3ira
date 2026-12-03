@@ -1,4 +1,4 @@
-"""Atualiza assets/stats.svg e a lista de repositórios no README.md."""
+"""Atualiza assets/stats.svg e a lista de repositorios no README.md."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import json
 import os
 import re
 import urllib.request
-from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -14,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 USERNAME = os.getenv("GITHUB_USERNAME", "Muril0-Ferr3ira")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 
-PALETTE = ["#06b6d4", "#10b981", "#38bdf8", "#34d399", "#94a3b8"]
+PALETTE = ["#E11D48", "#F2EFE9", "#A8A59E", "#6E6C67", "#3D3C3A"]
 
 
 def gh_get(url: str) -> object:
@@ -34,73 +33,74 @@ def build_stats_svg(
     total_stars: int,
     followers: int,
     top_langs: list[tuple[str, float]],
-    updated_str: str,
 ) -> str:
-    bar_width = 360
+    bar_width = 388
     lang_rows = []
-    y = 74
+    y = 64
     for idx, (lang, pct) in enumerate(top_langs[:5]):
         color = PALETTE[idx % len(PALETTE)]
         fill_w = max(8, round((pct / 100.0) * bar_width))
         lang_rows.append(
-            f"""  <text x="480" y="{y}" class="lang">{escape(lang)}</text>
-  <text x="840" y="{y}" text-anchor="end" class="pct">{pct:.1f}%</text>
-  <rect x="480" y="{y + 6}" width="{bar_width}" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="{y + 6}" width="{fill_w}" height="7" rx="3.5" fill="{color}"/>"""
+            f"""    <text x="474" y="{y}" class="lang">{escape(lang)}</text>
+    <text x="862" y="{y}" text-anchor="end" class="pct">{pct:.1f}%</text>
+    <rect x="474" y="{y + 5}" width="{bar_width}" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="{y + 5}" width="{fill_w}" height="5" fill="{color}"/>"""
         )
-        y += 28
+        y += 26
 
     if not lang_rows:
         lang_rows.append(
-            '  <text x="480" y="95" class="muted">Sem dados de linguagem ainda</text>'
+            '    <text x="474" y="84" class="pct">SEM DADOS</text>'
         )
 
-    main_lang = escape(top_langs[0][0]) if top_langs else "—"
-
-    return f"""<svg width="900" height="230" viewBox="0 0 900 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="900" height="190" viewBox="0 0 900 190" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="statsBg" x1="0" y1="0" x2="900" y2="230" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#080d14"/>
-      <stop offset="100%" stop-color="#0b151e"/>
-    </linearGradient>
-    <linearGradient id="statsAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
+    <pattern id="halftoneSpine" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#F2EFE9" fill-opacity="0.32"/>
+      <circle cx="4.5" cy="4.5" r="0.9" fill="#F2EFE9" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="stClip">
+      <rect width="900" height="190"/>
+    </clipPath>
   </defs>
+
   <style>
-    .heading {{ font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f8fafc; }}
-    .label {{ font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; fill: #94a3b8; }}
-    .value {{ font-family: 'Cascadia Code', Consolas, monospace; font-size: 14px; font-weight: 700; fill: #06b6d4; }}
-    .lang {{ font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #e2e8f0; }}
-    .pct {{ font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #10b981; }}
-    .muted {{ font-family: 'Cascadia Code', Consolas, monospace; font-size: 11px; fill: #64748b; }}
+    .heading {{ font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #E11D48; }}
+    .subhead {{ font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 10.5px; letter-spacing: 1.6px; fill: #8F8C86; }}
+    .label {{ font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11.5px; letter-spacing: 1.2px; fill: #8F8C86; }}
+    .value {{ font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; font-weight: 800; fill: #F2EFE9; }}
+    .lang {{ font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; fill: #F2EFE9; }}
+    .pct {{ font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; fill: #8F8C86; }}
   </style>
 
-  <rect x="0.75" y="0.75" width="898.5" height="228.5" rx="12" fill="url(#statsBg)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="28" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
-  <text x="42" y="38" class="heading">GITHUB TELEMETRY · @{escape(USERNAME)}</text>
+  <g clip-path="url(#stClip)">
+    <rect width="900" height="190" fill="#000000"/>
+    <rect x="14" y="8" width="872" height="174" fill="#0A0A0B" stroke="#262626" stroke-width="1"/>
+    <rect x="14" y="8" width="12" height="174" fill="url(#halftoneSpine)"/>
+    <line x1="26" y1="8" x2="26" y2="182" stroke="#262626" stroke-width="1"/>
 
-  <rect x="478" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
-  <text x="492" y="38" class="heading">TOP LINGUAGENS</text>
+    <text x="44" y="34" class="heading">GITHUB</text>
+    <text x="424" y="34" text-anchor="end" class="subhead">@{escape(USERNAME.upper())}</text>
 
-  <line x1="445" y1="28" x2="445" y2="200" stroke="#1e293b" stroke-width="1"/>
+    <text x="474" y="34" class="heading">LINGUAGENS</text>
+    <text x="862" y="34" text-anchor="end" class="subhead">%</text>
 
-  <text x="32" y="82" class="label">Repositórios Públicos</text>
-  <text x="415" y="82" text-anchor="end" class="value">{public_repos}</text>
+    <line x1="44" y1="46" x2="862" y2="46" stroke="#262626" stroke-width="1"/>
+    <line x1="448" y1="8" x2="448" y2="182" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="114" class="label">Stars Recebidas</text>
-  <text x="415" y="114" text-anchor="end" class="value">{total_stars}</text>
+    <text x="44" y="80" class="label">REPOSITÓRIOS</text>
+    <text x="424" y="80" text-anchor="end" class="value">{public_repos}</text>
+    <line x1="44" y1="96" x2="424" y2="96" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="146" class="label">Seguidores</text>
-  <text x="415" y="146" text-anchor="end" class="value">{followers}</text>
+    <text x="44" y="122" class="label">STARS</text>
+    <text x="424" y="122" text-anchor="end" class="value">{total_stars}</text>
+    <line x1="44" y1="138" x2="424" y2="138" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="178" class="label">Linguagem Principal</text>
-  <text x="415" y="178" text-anchor="end" class="pct">{main_lang}</text>
+    <text x="44" y="164" class="label">SEGUIDORES</text>
+    <text x="424" y="164" text-anchor="end" class="value">{followers}</text>
 
 {chr(10).join(lang_rows)}
-
-  <text x="32" y="212" class="muted">Atualizado em {escape(updated_str)} UTC via GitHub Actions</text>
+  </g>
 </svg>
 """
 
@@ -110,19 +110,19 @@ def build_repos_table(repos: list[dict]) -> str:
         r for r in repos if not r.get("fork") and r.get("name", "").lower() != USERNAME.lower()
     ][:4]
     if not featured:
-        return "_Nenhum repositório público em destaque no momento._"
+        return "_Nenhum repositorio publico em destaque no momento._"
 
     lines = [
-        "| Projeto | Descrição | Linguagem Principal | Stars |",
+        "| PROJETO | DESCRIÇÃO | LINGUAGEM | STARS |",
         "| :--- | :--- | :---: | :---: |",
     ]
     for repo in featured:
         name = repo["name"]
         url = repo["html_url"]
-        desc = (repo.get("description") or "Sem descrição.").replace("|", "\\|").strip()
-        lang = repo.get("language") or "—"
+        desc = (repo.get("description") or "Sem descricao.").replace("|", "\\|").strip()
+        lang = repo.get("language") or "-"
         stars = repo.get("stargazers_count", 0)
-        lines.append(f"| [{name}]({url}) | {desc} | `{lang}` | ⭐ {stars} |")
+        lines.append(f"| [{name}]({url}) | {desc} | `{lang}` | {stars} |")
     return "\n".join(lines)
 
 
@@ -146,13 +146,11 @@ def main() -> None:
         reverse=True,
     )
 
-    now_str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M")
     stats_svg = build_stats_svg(
         public_repos=int(user.get("public_repos", 0)),
         total_stars=total_stars,
         followers=int(user.get("followers", 0)),
         top_langs=top_langs,
-        updated_str=now_str,
     )
 
     stats_path = ROOT / "assets" / "stats.svg"
