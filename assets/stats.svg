@@ -1,64 +1,74 @@
-<svg width="900" height="230" viewBox="0 0 900 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="190" viewBox="0 0 900 190" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="statsBg" x1="0" y1="0" x2="900" y2="230" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#080d14"/>
-      <stop offset="100%" stop-color="#0b151e"/>
-    </linearGradient>
-    <linearGradient id="statsAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
+    <pattern id="halftoneSpine" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#F2EFE9" fill-opacity="0.32"/>
+      <circle cx="4.5" cy="4.5" r="0.9" fill="#F2EFE9" fill-opacity="0.16"/>
+    </pattern>
+    <clipPath id="stClip">
+      <rect width="900" height="190"/>
+    </clipPath>
   </defs>
+
   <style>
-    .heading { font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #f8fafc; }
-    .label { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; fill: #94a3b8; }
-    .value { font-family: 'Cascadia Code', Consolas, monospace; font-size: 14px; font-weight: 700; fill: #06b6d4; }
-    .lang { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #e2e8f0; }
-    .pct { font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px; fill: #10b981; }
-    .muted { font-family: 'Cascadia Code', Consolas, monospace; font-size: 11px; fill: #64748b; }
+    .heading { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #E11D48; }
+    .subhead { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 10.5px; letter-spacing: 1.6px; fill: #8F8C86; }
+    .label { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11.5px; letter-spacing: 1.2px; fill: #8F8C86; }
+    .value { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; font-weight: 800; fill: #F2EFE9; }
+    .lang { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; fill: #F2EFE9; }
+    .pct { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; fill: #8F8C86; }
   </style>
 
-  <rect x="0.75" y="0.75" width="898.5" height="228.5" rx="12" fill="url(#statsBg)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="28" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
-  <text x="42" y="38" class="heading">GITHUB TELEMETRY · @Muril0-Ferr3ira</text>
+  <g clip-path="url(#stClip)">
+    <rect width="900" height="190" fill="#000000"/>
+    <rect x="14" y="8" width="872" height="174" fill="#0A0A0B" stroke="#262626" stroke-width="1"/>
+    <rect x="14" y="8" width="12" height="174" fill="url(#halftoneSpine)"/>
+    <line x1="26" y1="8" x2="26" y2="182" stroke="#262626" stroke-width="1"/>
 
-  <rect x="478" y="24" width="4" height="18" rx="2" fill="url(#statsAccent)"/>
-  <text x="492" y="38" class="heading">TOP LINGUAGENS</text>
+    <text x="44" y="34" class="heading">GITHUB</text>
+    <text x="424" y="34" text-anchor="end" class="subhead">@MURIL0-FERR3IRA</text>
 
-  <line x1="445" y1="28" x2="445" y2="200" stroke="#1e293b" stroke-width="1"/>
+    <text x="474" y="34" class="heading">LINGUAGENS</text>
+    <text x="862" y="34" text-anchor="end" class="subhead">%</text>
 
-  <text x="32" y="82" class="label">Repositórios Públicos</text>
-  <text x="415" y="82" text-anchor="end" class="value">2</text>
+    <line x1="44" y1="46" x2="862" y2="46" stroke="#262626" stroke-width="1"/>
+    <line x1="448" y1="8" x2="448" y2="182" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="114" class="label">Stars Recebidas</text>
-  <text x="415" y="114" text-anchor="end" class="value">0</text>
+    <!-- Left Stats (3 clean rows) -->
+    <text x="44" y="80" class="label">REPOSITÓRIOS</text>
+    <text x="424" y="80" text-anchor="end" class="value">1</text>
+    <line x1="44" y1="96" x2="424" y2="96" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="146" class="label">Seguidores</text>
-  <text x="415" y="146" text-anchor="end" class="value">1</text>
+    <text x="44" y="122" class="label">STARS</text>
+    <text x="424" y="122" text-anchor="end" class="value">0</text>
+    <line x1="44" y1="138" x2="424" y2="138" stroke="#262626" stroke-width="1"/>
 
-  <text x="32" y="178" class="label">Linguagem Principal</text>
-  <text x="415" y="178" text-anchor="end" class="pct">PHP</text>
+    <text x="44" y="164" class="label">SEGUIDORES</text>
+    <text x="424" y="164" text-anchor="end" class="value">1</text>
 
-  <text x="480" y="74" class="lang">PHP</text>
-  <text x="840" y="74" text-anchor="end" class="pct">36.2%</text>
-  <rect x="480" y="80" width="360" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="80" width="130" height="7" rx="3.5" fill="#06b6d4"/>
-  <text x="480" y="102" class="lang">JavaScript</text>
-  <text x="840" y="102" text-anchor="end" class="pct">29.4%</text>
-  <rect x="480" y="108" width="360" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="108" width="106" height="7" rx="3.5" fill="#10b981"/>
-  <text x="480" y="130" class="lang">Blade</text>
-  <text x="840" y="130" text-anchor="end" class="pct">16.5%</text>
-  <rect x="480" y="136" width="360" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="136" width="60" height="7" rx="3.5" fill="#38bdf8"/>
-  <text x="480" y="158" class="lang">CSS</text>
-  <text x="840" y="158" text-anchor="end" class="pct">11.8%</text>
-  <rect x="480" y="164" width="360" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="164" width="42" height="7" rx="3.5" fill="#34d399"/>
-  <text x="480" y="186" class="lang">PLpgSQL</text>
-  <text x="840" y="186" text-anchor="end" class="pct">3.8%</text>
-  <rect x="480" y="192" width="360" height="7" rx="3.5" fill="#1e293b"/>
-  <rect x="480" y="192" width="14" height="7" rx="3.5" fill="#94a3b8"/>
+    <!-- Right Languages -->
+    <text x="474" y="64" class="lang">PHP</text>
+    <text x="862" y="64" text-anchor="end" class="pct">36.8%</text>
+    <rect x="474" y="69" width="388" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="69" width="143" height="5" fill="#E11D48"/>
 
-  <text x="32" y="212" class="muted">Atualizado em 02/12/2026 23:31 UTC via GitHub Actions</text>
+    <text x="474" y="90" class="lang">JavaScript</text>
+    <text x="862" y="90" text-anchor="end" class="pct">29.8%</text>
+    <rect x="474" y="95" width="388" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="95" width="116" height="5" fill="#F2EFE9"/>
+
+    <text x="474" y="116" class="lang">Blade</text>
+    <text x="862" y="116" text-anchor="end" class="pct">16.8%</text>
+    <rect x="474" y="121" width="388" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="121" width="65" height="5" fill="#A8A59E"/>
+
+    <text x="474" y="142" class="lang">CSS</text>
+    <text x="862" y="142" text-anchor="end" class="pct">12.0%</text>
+    <rect x="474" y="147" width="388" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="147" width="47" height="5" fill="#6E6C67"/>
+
+    <text x="474" y="168" class="lang">PLpgSQL</text>
+    <text x="862" y="168" text-anchor="end" class="pct">3.8%</text>
+    <rect x="474" y="173" width="388" height="5" fill="#000000" stroke="#262626" stroke-width="0.6"/>
+    <rect x="474" y="173" width="15" height="5" fill="#3D3C3A"/>
+  </g>
 </svg>
