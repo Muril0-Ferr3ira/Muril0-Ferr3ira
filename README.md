@@ -17,7 +17,7 @@
 <!-- RECENT_REPOS:START -->
 | PROJETO | DESCRIÇÃO | LINGUAGEM | STARS |
 | :--- | :--- | :---: | :---: |
-| [PI-Segundo-Semestre](https://github.com/Muril0-Ferr3ira/PI-Segundo-Semestre) | Projeto Integrador do 2º semestre de Desenvolvimento de Software Multiplataforma (Fatec). | `PHP` | 0 |
+| [PI-Segundo-Semestre](https://github.com/Muril0-Ferr3ira/PI-Segundo-Semestre) | Projeto Integrador do 2º semestre de Desenvolvimento de Software Multiplataforma (Fatec). | `PHP` | 1 |
 <!-- RECENT_REPOS:END -->
 
 <details>
