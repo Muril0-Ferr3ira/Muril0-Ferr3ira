@@ -38,7 +38,7 @@
     <line x1="44" y1="96" x2="424" y2="96" stroke="#262626" stroke-width="1"/>
 
     <text x="44" y="122" class="label">STARS</text>
-    <text x="424" y="122" text-anchor="end" class="value">0</text>
+    <text x="424" y="122" text-anchor="end" class="value">1</text>
     <line x1="44" y1="138" x2="424" y2="138" stroke="#262626" stroke-width="1"/>
 
     <text x="44" y="164" class="label">SEGUIDORES</text>
