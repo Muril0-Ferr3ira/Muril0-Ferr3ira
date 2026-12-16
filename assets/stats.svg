@@ -42,7 +42,7 @@
     <line x1="44" y1="138" x2="424" y2="138" stroke="#262626" stroke-width="1"/>
 
     <text x="44" y="164" class="label">SEGUIDORES</text>
-    <text x="424" y="164" text-anchor="end" class="value">1</text>
+    <text x="424" y="164" text-anchor="end" class="value">3</text>
 
     <text x="474" y="64" class="lang">PHP</text>
     <text x="862" y="64" text-anchor="end" class="pct">36.2%</text>
