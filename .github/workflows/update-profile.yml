@@ -28,8 +28,8 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Murilo de Jesus Ferreira"
+          git config user.email "Muril0-Ferr3ira@users.noreply.github.com"
           git add assets/stats.svg README.md
           if git diff --staged --quiet; then
             echo "No changes to commit."
