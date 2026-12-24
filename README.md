@@ -17,6 +17,7 @@
 <!-- RECENT_REPOS:START -->
 | PROJETO | DESCRIÇÃO | LINGUAGEM | STARS |
 | :--- | :--- | :---: | :---: |
+| [whatsapp-bot](https://github.com/Muril0-Ferr3ira/whatsapp-bot) | 🐙 Lume — Oito braços, um comando. Bot utilitário para WhatsApp (apresentação do projeto). | `TypeScript` | 0 |
 | [PI-Segundo-Semestre](https://github.com/Muril0-Ferr3ira/PI-Segundo-Semestre) | Projeto Integrador do 2º semestre de Desenvolvimento de Software Multiplataforma (Fatec). | `PHP` | 1 |
 <!-- RECENT_REPOS:END -->
 
